@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test --verbose
+      - name: Build release
+        run: cargo build --release --verbose
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typethai
+          path: target/release/typethai.exe

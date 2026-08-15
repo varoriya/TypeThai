@@ -1,0 +1,40 @@
+# TypeThai — Smart Thai/English keyboard layout auto-switcher for Windows.
+[package]
+name = "typethai"
+version = "0.1.0"
+edition = "2021"
+description = "Auto-detect and fix text typed in the wrong keyboard layout (Thai <-> English) on Windows."
+license = "MIT"
+repository = "https://github.com/your-org/TypeThai"
+readme = "README.md"
+rust-version = "1.74"
+
+[[bin]]
+name = "typethai"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+once_cell = "1"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_Graphics_Gdi",
+]
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
